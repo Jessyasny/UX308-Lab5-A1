@@ -11,8 +11,8 @@ export function clearInput(){
 function welcoming() {
   let aReturn = [];
   currentState = reserving;
-  aReturn.push("Welcome to Rich's Acton Rapid Test.");
-  aReturn.push("Would you like to reserve a rapid test kit?");
+  aReturn.push("Welcome to Coffee shop.");
+  aReturn.push("Would you like to place an order?");
   return aReturn;
 }
 
@@ -20,12 +20,12 @@ function reserving(sInput) {
   let aReturn = [];
   currentState = welcoming
   if (sInput.toLowerCase().startsWith('y')) {
-    aReturn.push(`Your rapid test is reserved`);
+    aReturn.push(`Awesome! We'll start making that for you.`);
     let d = new Date();
-    d.setMinutes(d.getMinutes() + 120);
-    aReturn.push(`Please pick it up at 123 Tidy St., Acton before ${d.toTimeString()}`);
+    d.setMinutes(d.getMinutes() + 10);
+    aReturn.push(`Grab it while it's hot at 321 Coffee Street, it will be ready by ${d.toTimeString()}`);
   } else {
-    aReturn.push("Thanks for trying our reservation system");
+    aReturn.push("Come back and order a drink another day!");
     aReturn.push("Maybe next time");
   }
   return aReturn;
